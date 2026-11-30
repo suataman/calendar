@@ -19,7 +19,10 @@ export function listApplications(filters: ApplicationFilters) {
   return prisma.application.findMany({
     where,
     // Empty dates go last in both directions so the list stays useful.
-    orderBy: [{ [filters.sort]: { sort: filters.dir, nulls: "last" } }, { createdAt: "desc" }],
+    orderBy:
+      filters.sort === "createdAt"
+        ? { createdAt: filters.dir }
+        : [{ [filters.sort]: { sort: filters.dir, nulls: "last" } }, { createdAt: "desc" }],
   });
 }
 
