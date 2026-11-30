@@ -4,8 +4,8 @@ import { EmptyState } from "@/components/empty-state";
 import { FollowUpBadge } from "@/components/status-badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDate, formatDateTime, istanbulDayDiff } from "@/lib/dates";
-import { CHANNEL_LABELS } from "@/lib/labels";
-import type { ChannelRate, Rate, UpcomingItem, UpcomingKind } from "@/lib/stats";
+import { CHANNEL_LABELS, DATE_KIND_CLASSES, DATE_KIND_LABELS } from "@/lib/labels";
+import type { ChannelRate, Rate, UpcomingItem } from "@/lib/stats";
 
 export function formatRate(rate: number | null): string {
   return rate === null ? "—" : `%${Math.round(rate * 100)}`;
@@ -123,20 +123,6 @@ export function FollowUpList({ apps, now }: { apps: FollowUpApp[]; now: Date }) 
   );
 }
 
-export const UPCOMING_KIND_LABELS: Record<UpcomingKind, string> = {
-  APPLICATION_DEADLINE: "Son başvuru",
-  INTERVIEW: "Mülakat",
-  EVENT: "Etkinlik",
-  EVENT_DEADLINE: "Etkinlik son başvuru",
-};
-
-export const UPCOMING_KIND_CLASSES: Record<UpcomingKind, string> = {
-  APPLICATION_DEADLINE: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  INTERVIEW: "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
-  EVENT: "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
-  EVENT_DEADLINE: "bg-pink-100 text-pink-700 dark:bg-pink-950 dark:text-pink-300",
-};
-
 function daysLeftLabel(days: number): string {
   if (days === 0) return "Bugün";
   if (days === 1) return "Yarın";
@@ -176,9 +162,9 @@ export function UpcomingList({ items }: { items: UpcomingItem[] }) {
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{item.title}</p>
                     <span
-                      className={`mt-0.5 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${UPCOMING_KIND_CLASSES[item.kind]}`}
+                      className={`mt-0.5 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${DATE_KIND_CLASSES[item.kind]}`}
                     >
-                      {UPCOMING_KIND_LABELS[item.kind]}
+                      {DATE_KIND_LABELS[item.kind]}
                       {item.kind === "INTERVIEW" && ` · ${formatDateTime(item.date).slice(11)}`}
                     </span>
                   </div>

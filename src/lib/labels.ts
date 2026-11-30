@@ -1,3 +1,4 @@
+import type { CalendarItemKind } from "./calendar-items";
 import {
   ApplicationStatus,
   Channel,
@@ -104,3 +105,20 @@ export function enumFromLabel<T extends string>(
   const target = normalize(label);
   return (Object.keys(labels) as T[]).find((key) => normalize(labels[key]) === target);
 }
+
+// Calendar and dashboard date kinds.
+export const DATE_KIND_LABELS = {
+  APPLICATION_DEADLINE: "Son başvuru",
+  INTERVIEW: "Mülakat",
+  EVENT: "Etkinlik",
+  EVENT_DEADLINE: "Etkinlik son başvuru",
+  FOLLOW_UP: "Takip zamanı",
+} as const satisfies Record<CalendarItemKind, string>;
+
+export const DATE_KIND_CLASSES = {
+  APPLICATION_DEADLINE: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  INTERVIEW: "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
+  EVENT: "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
+  EVENT_DEADLINE: "bg-pink-100 text-pink-700 dark:bg-pink-950 dark:text-pink-300",
+  FOLLOW_UP: "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300",
+} as const satisfies Record<CalendarItemKind, string>;
