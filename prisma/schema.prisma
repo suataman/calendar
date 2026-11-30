@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Neon pooled connection (runtime)
+  directUrl = env("DIRECT_URL") // Neon direct connection (migrations)
+}
+
+enum Track {
+  CV_UAV
+  DATA_SCIENCE_ML
+  WEB
+  IT_SUPPORT
+  GAME
+  OTHER
+}
+
+enum Channel {
+  COMPANY_SITE
+  LINKEDIN
+  KARIYER_NET
+  YOUTHALL
+  CODERSPACE
+  TECHCAREER
+  REFERRAL
+  DIRECT_CONTACT
+  OTHER
+}
+
+enum ApplicationStatus {
+  PLANNED
+  APPLIED
+  NO_RESPONSE
+  TEST
+  INTERVIEW
+  OFFER
+  REJECTED
+  WITHDRAWN
+}
+
+enum EventType {
+  HIRING_CHALLENGE
+  HACKATHON
+  BOOTCAMP
+  MEETUP
+  FAIR
+  CAREER_DAY
+  WEBINAR
+  OTHER
+}
+
+enum EventStatus {
+  PLANNED
+  APPLIED
+  ATTENDED
+  MISSED
+  CANCELLED
+}
+
+model Application {
+  id              String            @id @default(cuid())
+  company         String
+  position        String
+  track           Track             @default(OTHER)
+  channel         Channel           @default(OTHER)
+  status          ApplicationStatus @default(PLANNED)
+  deadline        DateTime?
+  appliedAt       DateTime?
+  lastContactAt   DateTime?
+  interviewAt     DateTime?
+  nextStep        String?
+  documentVersion String?
+  hasReferral     Boolean           @default(false)
+  url             String?
+  notes           String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  statusChanges   StatusChange[]
+  contacts        Contact[]
+
+  @@index([status])
+  @@index([channel])
+  @@index([deadline])
+}
+
+model StatusChange {
+  id            String             @id @default(cuid())
+  applicationId String
+  application   Application        @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  from          ApplicationStatus? // null when the application is created
+  to            ApplicationStatus
+  changedAt     DateTime           @default(now())
+  note          String?
+
+  @@index([applicationId, changedAt])
+}
+
+model Event {
+  id        String      @id @default(cuid())
+  name      String
+  type      EventType   @default(OTHER)
+  date      DateTime
+  deadline  DateTime?
+  location  String?
+  status    EventStatus @default(PLANNED)
+  url       String?
+  notes     String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  contacts  Contact[]
+
+  @@index([date])
+}
+
+model Contact {
+  id            String        @id @default(cuid())
+  name          String
+  company       String?
+  role          String?
+  howWeMet      String?
+  linkedinUrl   String?
+  notes         String?
+  lastContactAt DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  applications  Application[]
+  events        Event[]
+}
