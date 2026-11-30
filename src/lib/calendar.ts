@@ -68,7 +68,8 @@ export function parseMonthParam(value: string | undefined, now: Date): YearMonth
   const match = value ? MONTH_PARAM.exec(value) : null;
   if (match) {
     const month = Number(match[2]);
-    if (month >= 1 && month <= 12) return { year: Number(match[1]), month };
+    const year = Number(match[1]);
+    if (year >= 2000 && year <= 2100 && month >= 1 && month <= 12) return { year, month };
   }
   const [year, month] = toDayKey(now).split("-").map(Number);
   return { year, month };

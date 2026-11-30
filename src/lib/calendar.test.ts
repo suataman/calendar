@@ -37,6 +37,7 @@ describe("parseMonthParam", () => {
   it("falls back to the current Istanbul month", () => {
     expect(parseMonthParam(undefined, now)).toEqual({ year: 2026, month: 12 });
     expect(parseMonthParam("2026-13", now)).toEqual({ year: 2026, month: 12 });
+    expect(parseMonthParam("0050-03", now)).toEqual({ year: 2026, month: 12 });
   });
 });
 

@@ -24,7 +24,7 @@ export function optionalText(max = 2000) {
 
 export const optionalUrl = z.preprocess(
   emptyToUndefined,
-  z.url({ error: "Geçerli bir bağlantı gir (https://...)" }).optional(),
+  z.url({ protocol: /^https?$/, error: "Geçerli bir bağlantı gir (https://...)" }).optional(),
 );
 
 function dateFrom(parse: (value: string) => Date | null, message: string) {

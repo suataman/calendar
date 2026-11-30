@@ -51,6 +51,13 @@ describe("enumFromLabel", () => {
     expect(enumFromLabel(APPLICATION_STATUS_LABELS, "GERİ ÇEKİLDİ")).toBe("WITHDRAWN");
   });
 
+  it("matches regardless of dotted/dotless i casing", () => {
+    expect(enumFromLabel(CHANNEL_LABELS, "linkedin")).toBe("LINKEDIN");
+    expect(enumFromLabel(TRACK_LABELS, "it destek")).toBe("IT_SUPPORT");
+    expect(enumFromLabel(TRACK_LABELS, "IT DESTEK")).toBe("IT_SUPPORT");
+    expect(enumFromLabel(CHANNEL_LABELS, "KARIYER.NET")).toBe("KARIYER_NET");
+  });
+
   it("returns undefined for unknown labels", () => {
     expect(enumFromLabel(TRACK_LABELS, "Bilinmeyen")).toBeUndefined();
   });

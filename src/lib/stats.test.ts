@@ -46,6 +46,10 @@ describe("computeResponseRate", () => {
     });
   });
 
+  it("excludes an application moved back to planned even if it once responded", () => {
+    expect(computeResponseRate([app({ status: "PLANNED", reachedStatuses: ["INTERVIEW"] })]).total).toBe(0);
+  });
+
   it("counts withdrawn and no-response in the total only", () => {
     const result = computeResponseRate([
       app({ status: "WITHDRAWN" }),
@@ -160,7 +164,9 @@ describe("getUpcomingItems", () => {
   });
 
   it("shows application deadlines only while planned", () => {
-    expect(getUpcomingItems([application({ status: "APPLIED", deadline: day("2026-12-03") })], [], now)).toEqual([]);
+    for (const status of ["APPLIED", "OFFER", "NO_RESPONSE"] as const) {
+      expect(getUpcomingItems([application({ status, deadline: day("2026-12-03") })], [], now)).toEqual([]);
+    }
   });
 
   it("includes interviews unless rejected or withdrawn", () => {

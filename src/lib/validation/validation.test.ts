@@ -41,6 +41,10 @@ describe("applicationSchema", () => {
     expect(errorsOf(result).url).toBe("Geçerli bir bağlantı gir (https://...)");
   });
 
+  it.each(["javascript:alert(1)", "data:text/html,x", "ftp://example.com"])("rejects non-http URL %s", (url) => {
+    expect(applicationSchema.safeParse({ ...validApplication, url }).success).toBe(false);
+  });
+
   it("parses checkbox values", () => {
     expect(applicationSchema.parse({ ...validApplication, hasReferral: "on" }).hasReferral).toBe(true);
   });

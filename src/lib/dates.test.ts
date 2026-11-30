@@ -15,6 +15,10 @@ describe("parseDateInput", () => {
     expect(parseDateInput("2026-12-01")?.toISOString()).toBe("2026-11-30T21:00:00.000Z");
   });
 
+  it("crosses the UTC year boundary correctly", () => {
+    expect(parseDateInput("2027-01-01")?.toISOString()).toBe("2026-12-31T21:00:00.000Z");
+  });
+
   it("returns null for empty or malformed input", () => {
     expect(parseDateInput("")).toBeNull();
     expect(parseDateInput("01.12.2026")).toBeNull();

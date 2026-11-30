@@ -92,7 +92,8 @@ export const EVENT_TYPE_OPTIONS = toOptions(EVENT_TYPE_LABELS);
 export const EVENT_STATUS_OPTIONS = toOptions(EVENT_STATUS_LABELS);
 
 function normalize(label: string): string {
-  return label.trim().toLocaleLowerCase("tr-TR");
+  // Fold dotless ı so "IT", "it" and "İT" all match regardless of locale casing.
+  return label.trim().toLocaleLowerCase("tr-TR").replaceAll("ı", "i");
 }
 
 /** Reverse lookup (label → enum value), case-insensitive. Used by CSV import. */
