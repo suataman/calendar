@@ -21,8 +21,7 @@ async function EditApplication({ params }: Pick<PageProps<"/basvurular/[id]/duze
           <ConfirmDeleteButton
             title="Başvuruyu sil"
             description="Bu başvuru ve durum geçmişi kalıcı olarak silinecek."
-            onConfirm={deleteApplicationAction.bind(null, application.id)}
-            redirectTo="/basvurular"
+            onConfirm={deleteApplicationAction.bind(null, application.id, true)}
           />
         }
       />

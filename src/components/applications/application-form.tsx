@@ -49,6 +49,7 @@ export function ApplicationForm({ application }: { application?: Application }) 
       router.push("/basvurular");
     } else if (state.message) {
       toast.error(state.message);
+      document.querySelector<HTMLElement>("form [aria-invalid='true']")?.focus();
     }
   }, [state, router]);
 
@@ -73,13 +74,13 @@ export function ApplicationForm({ application }: { application?: Application }) 
           <Input id="position" name="position" defaultValue={v.position} {...err("position")} />
         </FormField>
         <FormField label="Durum" htmlFor="status" error={e.status}>
-          <EnumSelect id="status" name="status" options={APPLICATION_STATUS_OPTIONS} defaultValue={v.status} />
+          <EnumSelect id="status" name="status" options={APPLICATION_STATUS_OPTIONS} defaultValue={v.status} invalid={Boolean(e.status)} />
         </FormField>
         <FormField label="Kulvar" htmlFor="track" error={e.track}>
-          <EnumSelect id="track" name="track" options={TRACK_OPTIONS} defaultValue={v.track} />
+          <EnumSelect id="track" name="track" options={TRACK_OPTIONS} defaultValue={v.track} invalid={Boolean(e.track)} />
         </FormField>
         <FormField label="Kanal" htmlFor="channel" error={e.channel}>
-          <EnumSelect id="channel" name="channel" options={CHANNEL_OPTIONS} defaultValue={v.channel} />
+          <EnumSelect id="channel" name="channel" options={CHANNEL_OPTIONS} defaultValue={v.channel} invalid={Boolean(e.channel)} />
         </FormField>
         <div className="flex items-center gap-2 self-end pb-2">
           <Checkbox id="hasReferral" name="hasReferral" defaultChecked={v.hasReferral === "on"} />
@@ -123,16 +124,16 @@ export function ApplicationForm({ application }: { application?: Application }) 
       <section className="grid gap-4 rounded-lg border p-4 sm:grid-cols-2 md:p-6">
         <h2 className="text-sm font-semibold text-muted-foreground sm:col-span-2">Detaylar</h2>
         <FormField label="Sonraki adım" htmlFor="nextStep" error={e.nextStep}>
-          <Input id="nextStep" name="nextStep" defaultValue={v.nextStep} placeholder="ör. İK'ya takip maili at" />
+          <Input id="nextStep" name="nextStep" defaultValue={v.nextStep} placeholder="ör. İK'ya takip maili at" {...err("nextStep")} />
         </FormField>
         <FormField label="CV / ön yazı" htmlFor="documentVersion" error={e.documentVersion}>
-          <Input id="documentVersion" name="documentVersion" defaultValue={v.documentVersion} placeholder="ör. CV_v3_cv" />
+          <Input id="documentVersion" name="documentVersion" defaultValue={v.documentVersion} placeholder="ör. CV_v3_cv" {...err("documentVersion")} />
         </FormField>
         <FormField label="Link" htmlFor="url" error={e.url} className="sm:col-span-2">
           <Input id="url" name="url" type="url" defaultValue={v.url} placeholder="https://" {...err("url")} />
         </FormField>
         <FormField label="Notlar" htmlFor="notes" error={e.notes} className="sm:col-span-2">
-          <Textarea id="notes" name="notes" rows={4} defaultValue={v.notes} />
+          <Textarea id="notes" name="notes" rows={4} defaultValue={v.notes} {...err("notes")} />
         </FormField>
       </section>
 

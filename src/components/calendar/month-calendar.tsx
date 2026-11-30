@@ -57,7 +57,16 @@ export function MonthGrid({ weeks, itemsByDay }: { weeks: CalendarDay[][]; items
                   <Chip key={`${item.kind}-${item.id}`} item={item} />
                 ))}
                 {items.length > MAX_CHIPS && (
-                  <span className="px-1.5 text-xs text-muted-foreground">+{items.length - MAX_CHIPS} daha</span>
+                  <details className="text-xs">
+                    <summary className="cursor-pointer px-1.5 text-muted-foreground hover:text-foreground">
+                      +{items.length - MAX_CHIPS} daha
+                    </summary>
+                    <div className="mt-1 flex flex-col gap-1">
+                      {items.slice(MAX_CHIPS).map((item) => (
+                        <Chip key={`${item.kind}-${item.id}`} item={item} />
+                      ))}
+                    </div>
+                  </details>
                 )}
               </div>
             );

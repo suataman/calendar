@@ -40,6 +40,7 @@ export function EventForm({ event }: { event?: Event }) {
       router.push("/etkinlikler");
     } else if (state.message) {
       toast.error(state.message);
+      document.querySelector<HTMLElement>("form [aria-invalid='true']")?.focus();
     }
   }, [state, router]);
 
@@ -59,10 +60,10 @@ export function EventForm({ event }: { event?: Event }) {
           <Input id="name" name="name" defaultValue={v.name} autoFocus {...err("name")} />
         </FormField>
         <FormField label="Tür" htmlFor="type" error={e.type}>
-          <EnumSelect id="type" name="type" options={EVENT_TYPE_OPTIONS} defaultValue={v.type} />
+          <EnumSelect id="type" name="type" options={EVENT_TYPE_OPTIONS} defaultValue={v.type} invalid={Boolean(e.type)} />
         </FormField>
         <FormField label="Durum" htmlFor="status" error={e.status}>
-          <EnumSelect id="status" name="status" options={EVENT_STATUS_OPTIONS} defaultValue={v.status} />
+          <EnumSelect id="status" name="status" options={EVENT_STATUS_OPTIONS} defaultValue={v.status} invalid={Boolean(e.status)} />
         </FormField>
         <FormField label="Etkinlik tarihi *" htmlFor="date" error={e.date}>
           <Input id="date" name="date" type="date" defaultValue={v.date} {...err("date")} />
@@ -71,13 +72,13 @@ export function EventForm({ event }: { event?: Event }) {
           <Input id="deadline" name="deadline" type="date" defaultValue={v.deadline} {...err("deadline")} />
         </FormField>
         <FormField label="Yer" htmlFor="location" error={e.location}>
-          <Input id="location" name="location" defaultValue={v.location} placeholder="ör. İstanbul / Online" />
+          <Input id="location" name="location" defaultValue={v.location} placeholder="ör. İstanbul / Online" {...err("location")} />
         </FormField>
         <FormField label="Link" htmlFor="url" error={e.url}>
           <Input id="url" name="url" type="url" defaultValue={v.url} placeholder="https://" {...err("url")} />
         </FormField>
         <FormField label="Notlar" htmlFor="notes" error={e.notes} className="sm:col-span-2">
-          <Textarea id="notes" name="notes" rows={4} defaultValue={v.notes} placeholder="Kimlerle tanıştın, ne öğrendin?" />
+          <Textarea id="notes" name="notes" rows={4} defaultValue={v.notes} placeholder="Kimlerle tanıştın, ne öğrendin?" {...err("notes")} />
         </FormField>
       </section>
       <div className="flex justify-end gap-2">

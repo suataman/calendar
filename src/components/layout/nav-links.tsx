@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, isActive } from "./nav-items";
 
-export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname();
+type Props = { onNavigate?: () => void };
+
+function Links({ pathname, onNavigate }: Props & { pathname: string | null }) {
   return (
     <nav className="flex flex-col gap-1">
       {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-        const active = isActive(pathname, href);
+        const active = pathname !== null && isActive(pathname, href);
         return (
           <Link
             key={href}
@@ -30,5 +32,19 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         );
       })}
     </nav>
+  );
+}
+
+function ActiveLinks(props: Props) {
+  return <Links {...props} pathname={usePathname()} />;
+}
+
+// usePathname is request data under Cache Components, so the active state streams
+// in behind Suspense while the static links render immediately.
+export function NavLinks(props: Props) {
+  return (
+    <Suspense fallback={<Links {...props} pathname={null} />}>
+      <ActiveLinks {...props} />
+    </Suspense>
   );
 }

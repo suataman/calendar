@@ -19,7 +19,8 @@ export function EnumSelect<T extends string>({
 }) {
   return (
     <Select name={name} defaultValue={defaultValue}>
-      <SelectTrigger id={id} className="w-full" aria-invalid={invalid || undefined}>
+      <SelectTrigger id={id} className="w-full" aria-invalid={invalid || undefined}
+        aria-describedby={invalid ? `${id}-error` : undefined}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

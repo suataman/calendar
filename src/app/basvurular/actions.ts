@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import {
   changeApplicationStatus,
   createApplication,
@@ -9,6 +10,8 @@ import {
 } from "@/lib/db/applications";
 import { type FormState, fieldErrors, formValues } from "@/lib/form-state";
 import { applicationSchema, statusChangeSchema } from "@/lib/validation/application";
+
+const LIST_PATH = "/basvurular";
 
 function refreshAll() {
   // Dashboard and calendar derive from applications, so refresh every page.
@@ -51,7 +54,11 @@ export async function changeStatusAction(input: { id: string; status: string }):
   return { ok: true, message: "Durum güncellendi." };
 }
 
-export async function deleteApplicationAction(id: string): Promise<FormState> {
+/**
+ * `redirectToList` is used when deleting from the item's own edit page: redirecting
+ * on the server avoids re-rendering that page for a record that no longer exists.
+ */
+export async function deleteApplicationAction(id: string, redirectToList = false): Promise<FormState> {
   if (!id) return { ok: false, message: "Geçersiz başvuru." };
   try {
     await deleteApplication(id);
@@ -60,5 +67,6 @@ export async function deleteApplicationAction(id: string): Promise<FormState> {
     return { ok: false, message: "Silinemedi." };
   }
   refreshAll();
+  if (redirectToList === true) redirect(LIST_PATH);
   return { ok: true, message: "Başvuru silindi." };
 }

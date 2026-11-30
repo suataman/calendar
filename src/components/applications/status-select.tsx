@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { APPLICATION_STATUS_OPTIONS } from "@/lib/labels";
+import { APPLICATION_STATUS_LABELS, APPLICATION_STATUS_OPTIONS } from "@/lib/labels";
 
 export function StatusSelect({ id, status }: { id: string; status: ApplicationStatus }) {
   const [optimistic, setOptimistic] = useOptimistic(status);
@@ -36,7 +36,7 @@ export function StatusSelect({ id, status }: { id: string; status: ApplicationSt
     <DropdownMenu>
       <DropdownMenuTrigger
         className="inline-flex items-center gap-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-        aria-label="Durumu değiştir"
+        aria-label={`Durum: ${APPLICATION_STATUS_LABELS[optimistic]}. Değiştir`}
         disabled={pending}
       >
         <StatusBadge status={optimistic} />

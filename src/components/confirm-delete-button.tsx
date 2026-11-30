@@ -1,7 +1,6 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { toast } from "sonner";
 import {
@@ -22,14 +21,11 @@ export function ConfirmDeleteButton({
   title,
   description,
   onConfirm,
-  redirectTo,
 }: {
   title: string;
   description: string;
   onConfirm: () => Promise<FormState>;
-  redirectTo?: string;
 }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   function confirm() {
@@ -40,7 +36,6 @@ export function ConfirmDeleteButton({
         return;
       }
       toast.success(result.message);
-      if (redirectTo) router.push(redirectTo);
     });
   }
 

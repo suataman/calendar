@@ -65,9 +65,15 @@ function pickDates(d: { appliedAt: Date | null; lastContactAt: Date | null }) {
 
 export function updateApplication(id: string, input: ApplicationInput, now = new Date()) {
   return prisma.$transaction(async (tx) => {
-    const current = await tx.application.findUniqueOrThrow({ where: { id }, select: { status: true } });
+    const current = await tx.application.findUniqueOrThrow({
+      where: { id },
+      select: { status: true, lastContactAt: true },
+    });
     const data = toData(input);
     const dates = autoFillDates({ from: current.status, to: data.status, ...pickDates(data) }, now);
+    // A contact date typed in this same edit wins over the automatic "today".
+    const userChangedContact = data.lastContactAt?.getTime() !== current.lastContactAt?.getTime();
+    if (userChangedContact && data.lastContactAt) dates.lastContactAt = data.lastContactAt;
     const updated = await tx.application.update({ where: { id }, data: { ...data, ...dates } });
     if (current.status !== data.status) {
       await tx.statusChange.create({

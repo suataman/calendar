@@ -78,6 +78,7 @@ export function ApplicationFilters() {
       >
         <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
         <Input
+          key={params.get("q") ?? ""}
           name="q"
           type="search"
           placeholder="Şirket veya pozisyon ara…"

@@ -21,8 +21,7 @@ async function EditEvent({ params }: Pick<PageProps<"/etkinlikler/[id]/duzenle">
           <ConfirmDeleteButton
             title="Etkinliği sil"
             description="Bu etkinlik kalıcı olarak silinecek."
-            onConfirm={deleteEventAction.bind(null, event.id)}
-            redirectTo="/etkinlikler"
+            onConfirm={deleteEventAction.bind(null, event.id, true)}
           />
         }
       />

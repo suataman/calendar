@@ -1,9 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createEvent, deleteEvent, updateEvent } from "@/lib/db/events";
 import { type FormState, fieldErrors, formValues } from "@/lib/form-state";
 import { eventSchema } from "@/lib/validation/event";
+
+const LIST_PATH = "/etkinlikler";
 
 export async function saveEventAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const values = formValues(formData);
@@ -28,7 +31,11 @@ export async function saveEventAction(_prev: FormState, formData: FormData): Pro
   return { ok: true, message: id ? "Etkinlik güncellendi." : "Etkinlik eklendi." };
 }
 
-export async function deleteEventAction(id: string): Promise<FormState> {
+/**
+ * `redirectToList` is used when deleting from the item's own edit page: redirecting
+ * on the server avoids re-rendering that page for a record that no longer exists.
+ */
+export async function deleteEventAction(id: string, redirectToList = false): Promise<FormState> {
   if (!id) return { ok: false, message: "Geçersiz etkinlik." };
   try {
     await deleteEvent(id);
@@ -37,5 +44,6 @@ export async function deleteEventAction(id: string): Promise<FormState> {
     return { ok: false, message: "Silinemedi." };
   }
   revalidatePath("/", "layout");
+  if (redirectToList === true) redirect(LIST_PATH);
   return { ok: true, message: "Etkinlik silindi." };
 }
