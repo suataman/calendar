@@ -44,3 +44,10 @@ next-env.d.ts
 !.env.example
 graphify-out/
 .playwright-mcp/
+
+# personal data exports (CSV import/export) — never commit real data
+*.csv
+!**/fixtures/**/*.csv
+
+# local Claude Code settings
+.claude/settings.local.json
