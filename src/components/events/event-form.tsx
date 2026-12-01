@@ -2,12 +2,11 @@
 
 import type { Event } from "@prisma/client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useActionState, useEffect } from "react";
-import { toast } from "sonner";
+import { useActionState } from "react";
 import { saveEventAction } from "@/app/etkinlikler/actions";
 import { EnumSelect } from "@/components/enum-select";
 import { FormField } from "@/components/form-field";
+import { useFormFeedback } from "@/components/use-form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -31,18 +30,8 @@ function toFormValues(event?: Event): Record<string, string> {
 }
 
 export function EventForm({ event }: { event?: Event }) {
-  const router = useRouter();
   const [state, formAction, pending] = useActionState(saveEventAction, initialFormState);
-
-  useEffect(() => {
-    if (state.ok) {
-      toast.success(state.message);
-      router.push("/etkinlikler");
-    } else if (state.message) {
-      toast.error(state.message);
-      document.querySelector<HTMLElement>("form [aria-invalid='true']")?.focus();
-    }
-  }, [state, router]);
+  useFormFeedback(state, "/etkinlikler");
 
   // React resets the form after an action; re-seed it with what the user submitted.
   const v = state.values ?? toFormValues(event);
