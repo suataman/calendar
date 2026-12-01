@@ -51,3 +51,8 @@ graphify-out/
 
 # local Claude Code settings
 .claude/settings.local.json
+
+# personal AI assistant notes and skills (kept local)
+CLAUDE.md
+.claude/
+skills-lock.json
