@@ -110,6 +110,29 @@ npm run dev                 # http://localhost:3000
 
 > Real data stays in your own database. It never enters the repository: `.env` and CSV exports are git-ignored.
 
+## Deploy your own copy (Vercel)
+
+The app has no user accounts. Instead, the whole site sits behind HTTP Basic Auth, and **you choose the username and password**. No credentials live in the code; each deployment reads them from its own environment variables.
+
+1. Fork or clone this repo, then import it on [Vercel](https://vercel.com/new). The Hobby plan is enough.
+2. Add these environment variables in the Vercel project settings:
+
+   | Variable | Value |
+   | --- | --- |
+   | `DATABASE_URL` | Neon pooled connection string |
+   | `DIRECT_URL` | Neon direct connection string |
+   | `APP_USER` | login name you pick |
+   | `APP_PASSWORD` | a long, unique password you pick |
+
+3. Create the tables once from your machine with `npx prisma migrate deploy`, using the same database URLs.
+4. Deploy. The browser asks for `APP_USER` / `APP_PASSWORD` on the first visit.
+
+To **change the password**, edit `APP_PASSWORD` in Vercel (Settings → Environment Variables) and redeploy.
+
+If `APP_USER` or `APP_PASSWORD` is missing in production, the site responds with `503` instead of opening without a password. Locally (`npm run dev`) the password is optional.
+
+`vercel.json` pins serverless functions to `fra1` (Frankfurt) to sit next to a Neon `eu-central-1` database. Change it if your database lives elsewhere.
+
 ## Scripts
 
 | Command | What it does |
@@ -129,6 +152,7 @@ npm run dev                 # http://localhost:3000
 src/
   app/            routes: / (dashboard), /basvurular, /etkinlikler, /takvim + server actions
   components/     UI components (shadcn/ui primitives in components/ui)
+  proxy.ts        Basic Auth in front of every page and server action
   lib/
     db/           data access (the only place Prisma is used)
     stats.ts      response rates, follow-up rules
